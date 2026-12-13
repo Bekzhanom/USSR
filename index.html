@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171916">
+  <title>Steel Ball Run: USSR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#menu" id="brandHome"><span class="brand-mark">★</span><span>STEEL BALL RUN <b>USSR</b></span></a>
+    <div class="top-right"><span class="edition">СПЕЦИАЛЬНОЕ ИЗДАНИЕ · 1937</span><span class="top-timer hidden" id="topTimer">◷ <b>15:00</b></span><button class="sound-btn" id="soundToggle" aria-label="Звук">♫ <span>ЗВУК</span></button></div>
+  </header>
+  <main>
+    <section class="screen active menu-screen" id="menu">
+      <div class="menu-bg"></div><div class="menu-shade"></div>
+      <div class="menu-content">
+        <p class="kicker">СОВЕТСКИЙ СОЮЗ · БОЛЬШАЯ ГОНКА</p>
+        <h1>STEEL BALL<br><i>RUN</i> <span>USSR</span></h1>
+        <p class="menu-subtitle">От Твери до Москвы. Пять испытаний. Одна легенда.</p>
+        <div class="red-rule"></div>
+        <div class="menu-actions"><button class="btn btn-red" id="newGameBtn">НАЧАТЬ ГОНКУ <span>↗</span></button><button class="btn btn-ghost hidden" id="resumeBtn">ПРОДОЛЖИТЬ</button><button class="btn btn-ghost" data-screen="about">О ПРОЕКТЕ</button></div>
+        <p class="menu-foot">«ДОРОГА САМА ВЫБЕРЕТ СВОЕГО ПОБЕДИТЕЛЯ»</p>
+      </div>
+      <div class="menu-index">№ 001 <span>·</span> ТВЕРЬ — МОСКВА</div>
+    </section>
+
+    <section class="screen narrow-screen" id="about">
+      <button class="text-back" data-screen="menu">← ГЛАВНОЕ МЕНЮ</button><p class="kicker">АРХИВ ГОНКИ · ДОКУМЕНТ 001</p><h2>О проекте</h2>
+      <p class="lead">Учебная браузерная игра по мотивам Steel Ball Run в альтернативном СССР.</p>
+      <p>Из простой шутки в Discord этот проект перерос в нашу общую работу. Пять испытаний отделяют участников от финиша в Москве. Перед стартом выбери один из двух комплектов заданий. Оба варианта ведут к одной гонке, но проверяют разные навыки работы с матрицами.</p>
+      <p class="project-credits"><strong>Авторы:</strong> Оморбеков Бекжан SEST-1-25, Николаев Георгий SEST-1-25.<br>При помощи Discord ночью и ИИ в реализации нашего проекта. Без них этот проект не смог бы появится на этот свет.</p>
+      <div class="about-grid"><div><b>05</b><span>ЗАДАНИЙ ЗА ЗАЕЗД</span></div><div><b>02</b><span>ВАРИАНТА</span></div><div><b>15:00</b><span>НА ВСЮ ГОНКУ</span></div></div>
+      <button class="btn btn-red" data-screen="menu">ВЕРНУТЬСЯ</button>
+    </section>
+
+    <section class="screen narrow-screen" id="variants">
+      <button class="text-back" data-screen="menu">← ГЛАВНОЕ МЕНЮ</button><p class="kicker">ПОДГОТОВКА К СТАРТУ</p><h2>Выбери свой вариант</h2><p class="lead">В базе десять заданий. В одной гонке используется только один комплект из пяти.</p>
+      <div class="variant-grid">
+        <button class="variant-card" data-variant="1"><span class="variant-number">01 / 02</span><span class="variant-title">ШИФР И ВРАЩЕНИЕ</span><span class="variant-desc">Расшифровка пяти слов с помощью обратных матриц и вычислений по модулю 27.</span><span class="variant-bottom">5 ЗАДАНИЙ <b>→</b></span></button>
+        <button class="variant-card" data-variant="2"><span class="variant-number">02 / 02</span><span class="variant-title">МАТРИЧНЫЙ МАРШРУТ</span><span class="variant-desc">Умножение матриц и восстановление пяти английских слов по указанным элементам.</span><span class="variant-bottom">5 ЗАДАНИЙ <b>→</b></span></button>
+      </div>
+      <p class="small-note">Каждый вариант проходится отдельно. Результат одного заезда не влияет на другой.</p>
+    </section>
+
+    <section class="screen manga-screen" id="manga">
+      <div class="manga-top"><div><p class="kicker" id="mangaKicker">ПРОЛОГ · ПРЕДЫСТОРИЯ</p><h2 id="mangaHeading">Объявление гонки</h2></div><span class="page-count" id="mangaCounter">01 / 06</span></div>
+      <div class="manga-frame"><img id="mangaImage" src="assets/manga-announcement.jpg" alt="Страница манги"><div class="image-caption" id="mangaCaption">ПРОЛОГ</div></div>
+      <div class="manga-bottom"><span class="manga-hint" id="mangaHint">ЛИСТАЙТЕ СТРАНИЦЫ, ЧТОБЫ ПРОДОЛЖИТЬ</span><div class="manga-buttons"><button class="btn btn-ghost" id="mangaPrev">← НАЗАД</button><button class="btn btn-red" id="mangaNext">ДАЛЕЕ →</button></div></div>
+    </section>
+
+    <section class="screen game-screen" id="task">
+      <div class="game-top"><div><p class="kicker">КОНТРОЛЬНЫЙ ПУНКТ · <span id="variantLabel">ВАРИАНТ 01</span></p><h2>Испытание <span id="taskIndex">01</span><small> / 05</small></h2></div><div class="timer-box"><span>ОСТАЛОСЬ ВРЕМЕНИ</span><b id="taskTimer">05:00</b></div></div>
+      <div class="progress-row"><div class="progress-track"><span id="progressFill"></span></div><span id="progressLabel">ТВЕРЬ <i>→</i> МОСКВА · 0 / 5</span><button class="map-open" id="mapOpen">КАРТА ↗</button></div>
+      <div class="task-grid"><article class="task-paper"><div class="task-meta"><span id="taskTag">МАТРИЦА №01</span><span>СЕКРЕТНЫЙ БЮЛЛЕТЕНЬ</span></div><h3 id="taskTitle">Расшифруйте сообщение</h3><p class="task-description" id="taskDescription"></p><div id="matrixArea" class="matrix-area"></div><div class="task-rule" id="taskRule"></div><label class="answer-label" for="answerInput" id="answerLabel">ВАШ ОТВЕТ</label><input id="answerInput" class="answer-input" type="text" autocomplete="off" spellcheck="false" placeholder="Введите ответ…"><button class="btn btn-red submit-btn" id="submitAnswer">ПОДТВЕРДИТЬ ОТВЕТ <span>↗</span></button><div id="answerFeedback" class="answer-feedback" aria-live="polite"></div><button class="btn btn-dark hidden" id="continueBtn">СЛЕДУЮЩИЙ ЭТАП →</button></article>
+        <aside class="game-aside"><div class="aside-card route-card"><div class="aside-heading"><span>МАРШРУТ ГОНКИ</span><span>СССР · 1937</span></div><svg class="route-svg" viewBox="0 0 320 210" role="img" aria-label="Маршрут от Твери до Москвы"><path class="route-base" d="M45 30 C95 55 70 90 145 105 S220 145 275 180"/><path class="route-done" id="routeDone" d="M45 30 C95 55 70 90 145 105 S220 145 275 180"/><g id="routeNodes"><circle cx="45" cy="30" r="8"/><circle cx="92" cy="67" r="6"/><circle cx="145" cy="105" r="6"/><circle cx="210" cy="145" r="6"/><circle cx="275" cy="180" r="8"/></g><text x="25" y="17">ТВЕРЬ</text><text x="246" y="205">МОСКВА</text><g id="routeRider" transform="translate(45 30)"><circle r="13"/><text y="5" text-anchor="middle">★</text></g></svg><div class="route-stats"><span>ПРОЙДЕНО</span><b id="routeStage">0 / 5 ЭТАПОВ</b></div></div><div class="aside-card alphabet-card"><div class="aside-heading"><span>АЛФАВИТНЫЙ КЛЮЧ</span><span>A = 1</span></div><div class="alphabet-grid"><span>A<b>1</b></span><span>B<b>2</b></span><span>C<b>3</b></span><span>D<b>4</b></span><span>E<b>5</b></span><span>F<b>6</b></span><span>G<b>7</b></span><span>H<b>8</b></span><span>I<b>9</b></span><span>J<b>10</b></span><span>K<b>11</b></span><span>L<b>12</b></span><span>M<b>13</b></span><span>N<b>14</b></span><span>O<b>15</b></span><span>P<b>16</b></span><span>Q<b>17</b></span><span>R<b>18</b></span><span>S<b>19</b></span><span>T<b>20</b></span><span>U<b>21</b></span><span>V<b>22</b></span><span>W<b>23</b></span><span>X<b>24</b></span><span>Y<b>25</b></span><span>Z<b>26</b></span></div><p class="note-small">Ноль обозначает пустую ячейку.</p></div><div class="aside-card note-card"><span class="note-stamp">ПАМЯТКА</span><p>Ответ принимается один раз. После проверки гонка продолжится к следующему этапу.</p><p class="note-small">Не забывайте следить за временем.</p></div></aside>
+      </div>
+    </section>
+
+    <section class="screen map-screen" id="map">
+      <button class="text-back" id="mapBack">← К ИСПЫТАНИЮ</button><p class="kicker">МАРШРУТНЫЙ ЛИСТ · 001</p><h2>Тверь — Москва</h2><p class="lead">Пять контрольных пунктов на пути к финишу.</p>
+      <div class="large-map"><svg viewBox="0 0 800 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Схема маршрута Тверь Москва"><path class="map-river" d="M20 270 C130 220 180 280 270 220 S420 170 500 210 S650 120 790 150"/><path class="large-route-base" d="M90 80 C180 100 200 190 330 170 S500 240 700 300"/><path class="large-route-done" id="largeRouteDone" d="M90 80 C180 100 200 190 330 170 S500 240 700 300"/><g class="large-nodes"><circle cx="90" cy="80" r="13"/><circle cx="205" cy="125" r="10"/><circle cx="330" cy="170" r="10"/><circle cx="500" cy="240" r="10"/><circle cx="700" cy="300" r="13"/></g><g id="largeRider" transform="translate(90 80)"><circle r="19"/><text y="7" text-anchor="middle">★</text></g><text class="city-label" x="55" y="48">ТВЕРЬ</text><text class="city-label" x="650" y="345">МОСКВА</text><text class="map-decoration" x="390" y="75">ПУТЬ К ПОБЕДЕ</text></svg><div class="map-legend"><span><i class="legend-done"></i> ПРОЙДЕННЫЙ ПУТЬ</span><span><i class="legend-next"></i> ПРЕДСТОЯЩИЙ ПУТЬ</span></div></div>
+      <div class="checkpoint-list" id="checkpointList"></div><div class="map-alphabet"><h3>АЛФАВИТНЫЙ КЛЮЧ · A = 1</h3><div class="alphabet-grid"><span>A<b>1</b></span><span>B<b>2</b></span><span>C<b>3</b></span><span>D<b>4</b></span><span>E<b>5</b></span><span>F<b>6</b></span><span>G<b>7</b></span><span>H<b>8</b></span><span>I<b>9</b></span><span>J<b>10</b></span><span>K<b>11</b></span><span>L<b>12</b></span><span>M<b>13</b></span><span>N<b>14</b></span><span>O<b>15</b></span><span>P<b>16</b></span><span>Q<b>17</b></span><span>R<b>18</b></span><span>S<b>19</b></span><span>T<b>20</b></span><span>U<b>21</b></span><span>V<b>22</b></span><span>W<b>23</b></span><span>X<b>24</b></span><span>Y<b>25</b></span><span>Z<b>26</b></span></div><p>Ноль обозначает пустую ячейку.</p></div>
+    </section>
+
+    <section class="screen ending-screen" id="ending">
+      <div class="ending-kicker">ФИНИШНАЯ ЛИНИЯ · ОФИЦИАЛЬНЫЙ ПРОТОКОЛ</div><div class="ending-layout"><div class="ending-art"><img id="endingImage" src="assets/ending-johnny.jpg" alt="Иллюстрация концовки"></div><div class="ending-copy"><div class="ending-stamp" id="endingStamp">ФИНИШ</div><p class="kicker" id="endingKicker">ГОНКА ЗАВЕРШЕНА</p><h2 id="endingTitle">Победа!</h2><p id="endingText"></p><div class="final-report"><div><span>ПРАВИЛЬНЫХ ОТВЕТОВ</span><b id="finalScore">0 / 5</b></div><div><span>ПРОЙДЕНО ВРЕМЕНИ</span><b id="finalTime">00:00</b></div><div><span>ВАРИАНТ</span><b id="finalVariant">01</b></div></div><button class="btn btn-red" id="endingMenu">В ГЛАВНОЕ МЕНЮ ↗</button></div></div>
+    </section>
+  </main>
+  <footer class="footer"><span>STEEL BALL RUN: USSR</span><span>ТВЕРЬ — МОСКВА · 1937</span><span>СОХРАНЯЙТЕ ВРАЩЕНИЕ</span></footer>
+  <audio id="menuAudio" src="assets/music/menu.mp3" loop preload="auto"></audio><audio id="mangaAudio" src="assets/music/manga.mp3" loop preload="auto"></audio><audio id="endingAudio" src="assets/music/ending.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body></html>
